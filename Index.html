@@ -3,23 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOLDEN THREAD - Login</title>
+<title>GOLDEN THREAD - Premium Fashion</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fffaf0}
-header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between}
-header h1{color:#d4af37;font-size:20px}
-.btn{background:#d4af37;padding:12px 25px;border:none;border-radius:25px;font-weight:bold}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px}
-.card{background:#fff;border:1px solid #eee;border-radius:12px;text-align:center;padding-bottom:15px}
-.card img{width:100%;height:250px;object-fit:cover;background:#eee}
-.card p{color:#d4af37;font-weight:bold}
-.card button{background:#111;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-top:8px}
-.cart{background:#111;color:#fff;padding:20px;border-radius:12px;margin:20px;text-align:center}
+header{background:#111;color:#fff;padding:22px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+header h1{color:#d4af37;font-size:28px;letter-spacing:1px}
+.hero{background:#111;color:#fff;padding:50px 20px;text-align:center}
+.hero h2{color:#d4af37;font-size:36px;margin-bottom:10px}
+.hero p{font-size:19px;color:#eee}
+.products{display:grid;grid-template-columns:1fr;gap:28px;padding:22px}
+.card{background:#fff;border:1px solid #eee;border-radius:20px;text-align:center;padding-bottom:22px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden}
+.card img{width:100%;height:480px;object-fit:cover;background:#eee}
+.card h4{font-size:26px;margin:15px 0 5px}
+.card p{color:#d4af37;font-weight:bold;font-size:24px}
+.card button{background:#111;color:#fff;border:none;padding:15px 35px;border-radius:30px;margin-top:12px;font-size:18px;font-weight:bold}
+.cart{background:#111;color:#fff;padding:30px 20px;border-radius:20px;margin:22px;text-align:center}
+.cart h3{font-size:24px}
+.cart p{font-size:17px;margin-top:10px}
+.btn{background:#d4af37;padding:16px 35px;border:none;border-radius:30px;font-weight:bold;font-size:19px;margin-top:15px}
 #loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#111;display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
-.loginBox{background:#fff;width:100%;max-width:360px;padding:25px;border-radius:15px;text-align:center}
-.loginBox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
-.loginBox button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin-top:10px;background:#111;color:#fff}
+.loginBox{background:#fff;width:100%;max-width:420px;padding:35px 28px;border-radius:20px;text-align:center}
+.loginBox h1{font-size:32px;color:#d4af37}
+.loginBox p{font-size:17px;margin:10px 0 15px;color:#555}
+.loginBox input{width:100%;padding:16px;margin:9px 0;border:1.5px solid #ddd;border-radius:12px;font-size:17px}
+.loginBox button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;margin-top:12px;background:#111;color:#fff;font-size:17px}
 .loginBox .gold{background:#d4af37;color:#111}
 #shopContent{display:none}
 </style>
@@ -27,18 +35,19 @@ header h1{color:#d4af37;font-size:20px}
 <body>
 <div id="loginScreen">
 <div class="loginBox">
-<h1 style="color:#d4af37">GOLDEN THREAD</h1>
+<h1>GOLDEN THREAD</h1>
 <p>Login to see Premium Collection</p>
 <input type="text" id="userName" placeholder="Your Full Name">
 <input type="tel" id="userPhone" placeholder="Phone Number">
 <input type="password" id="userPass" placeholder="Password">
 <button type="button" class="gold" onclick="createAccount()">Create Account & Login</button>
 <button type="button" onclick="doLogin()">I Already Have Account - Login</button>
+<p style="font-size:13px;color:#999">Your account is saved on this phone only.</p>
 </div>
 </div>
 <div id="shopContent">
-<header><h1>GOLDEN THREAD</h1><button onclick="logout()" style="background:#d4af37;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;">Logout</button></header>
-<div style="background:#111;color:#fff;padding:30px;text-align:center"><h2 id="welcomeText" style="color:#d4af37">Welcome!</h2><p>Premium Bubu, Kaftan & Agbada</p></div>
+<header><h1>GOLDEN THREAD</h1><button onclick="logout()" style="background:#d4af37;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:16px;">Logout</button></header>
+<div class="hero"><h2 id="welcomeText">Welcome!</h2><p>Premium Bubu, Kaftan & Agbada - Made For Royalty</p></div>
 <div class="products">
 <div class="card"><img src="IMG_0348.jpeg"><h4>Blue Adire Bubu</h4><p>₦30,000</p><button onclick="addToCart('Blue Bubu 30000')">Add to Cart</button></div>
 <div class="card"><img src="IMG_0347.jpeg"><h4>Burgundy Bubu</h4><p>₦50,000</p><button onclick="addToCart('Burgundy Bubu 50000')">Add to Cart</button></div>
@@ -50,22 +59,26 @@ header h1{color:#d4af37;font-size:20px}
 <script>
 var cart=[];
 function createAccount(){
-var n=document.getElementById('userName').value;
-var p=document.getElementById('userPhone').value;
+var n=document.getElementById('userName').value.trim();
+var p=document.getElementById('userPhone').value.trim();
 var pw=document.getElementById('userPass').value;
 if(!n || !p || !pw){alert('Please fill Name, Phone and Password');return;}
-try{localStorage.setItem('gt_user',n);localStorage.setItem('gt_phone',p);localStorage.setItem('gt_pass',pw);localStorage.setItem('gt_logged','yes');}catch(e){}
+try{
+var savedPhone=localStorage.getItem('gt_phone');
+if(savedPhone && savedPhone==p){alert('This phone already has an account! Tap Login instead.');return;}
+localStorage.setItem('gt_user',n);localStorage.setItem('gt_phone',p);localStorage.setItem('gt_pass',pw);localStorage.setItem('gt_logged','yes');
+}catch(e){}
 showShop(n);
 }
 function doLogin(){
-var p=document.getElementById('userPhone').value;
+var p=document.getElementById('userPhone').value.trim();
 var pw=document.getElementById('userPass').value;
 var savedPhone='';var savedPass='';var savedName='';
 try{savedPhone=localStorage.getItem('gt_phone');savedPass=localStorage.getItem('gt_pass');savedName=localStorage.getItem('gt_user');}catch(e){}
-if(p==savedPhone && pw==savedPass && p!=''){
+if(p && pw && p==savedPhone && pw==savedPass){
 try{localStorage.setItem('gt_logged','yes');}catch(e){}
 showShop(savedName);
-}else{alert('Wrong phone or password. Tap Create Account first.');}
+}else{alert('Wrong phone or password! Please check and try again. If you are new, tap Create Account.');}
 }
 function showShop(name){
 document.getElementById('loginScreen').style.display='none';
