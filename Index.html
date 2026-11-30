@@ -1,49 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOLDEN THREAD - Premium Fashion in Abuja</title>
+<title>GOLDEN THREAD - Login</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fffaf0;color:#222}
-header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{color:#d4af37;letter-spacing:2px;font-size:24px}
-header p{font-size:12px;color:#ccc}
-.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=900');background-size:cover;background-position:center;color:#fff;text-align:center;padding:60px 20px}
-.hero h2{font-size:32px;margin-bottom:10px}
-.hero p{margin-bottom:20px}
-.btn{display:inline-block;background:#d4af37;color:#000;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold}
-.products{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:1000px;margin:auto}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);text-align:center;padding-bottom:15px}
-.card img{width:100%;height:180px;object-fit:cover}
-.card h3{margin:10px 0 5px;font-size:16px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fffaf0}
+header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between}
+header h1{color:#d4af37;font-size:20px}
+.btn{background:#d4af37;padding:12px 25px;border:none;border-radius:25px;font-weight:bold}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px}
+.card{background:#fff;border:1px solid #eee;border-radius:12px;text-align:center;padding-bottom:15px}
+.card img{width:100%;height:250px;object-fit:cover;background:#eee}
 .card p{color:#d4af37;font-weight:bold}
-.card button{background:#111;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:8px}
-.section{padding:20px;text-align:center;max-width:800px;margin:auto}
-.section h2{margin-bottom:10px;color:#111}
-footer{background:#111;color:#fff;text-align:center;padding:25px 15px;margin-top:20px}
-footer a{color:#d4af37;text-decoration:none}
-.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:20}
+.card button{background:#111;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-top:8px}
+.cart{background:#111;color:#fff;padding:20px;border-radius:12px;margin:20px;text-align:center}
+#loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#111;display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.loginBox{background:#fff;width:100%;max-width:360px;padding:25px;border-radius:15px;text-align:center}
+.loginBox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.loginBox button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin-top:10px;background:#111;color:#fff}
+.loginBox .gold{background:#d4af37;color:#111}
+#shopContent{display:none}
 </style>
 </head>
 <body>
-<header><h1>GOLDEN THREAD</h1><p>PREMIUM FASHION • ABUJA • NIGERIA</p></header>
-<div class="hero"><h2>Look Rich. Feel Confident.</h2><p>Premium Wears Delivered Fast in Abuja</p><a class="btn" href="#shop">Shop Now ↓</a></div>
-<div class="section"><h2>Why Shop With Us?</h2><p>✅ Quality Guaranteed &nbsp; ✅ Fast Delivery in Abuja &nbsp; ✅ Pay on Delivery</p></div>
-<div class="products" id="shop">
-<div class="card"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"><h3>Premium Jacket</h3><p>₦25,000</p><button onclick="order('Premium Jacket - ₦25,000')">Order Now</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"><h3>Classic White T-Shirt</h3><p>₦12,000</p><button onclick="order('Classic White T-Shirt - ₦12,000')">Order Now</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"><h3>Designer Jeans</h3><p>₦18,500</p><button onclick="order('Designer Jeans - ₦18,500')">Order Now</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500"><h3>Elegant Dress</h3><p>₦22,000</p><button onclick="order('Elegant Dress - ₦22,000')">Order Now</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500"><h3>Stylish Sneakers</h3><p>₦30,000</p><button onclick="order('Stylish Sneakers - ₦30,000')">Order Now</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"><h3>Luxury Bag</h3><p>₦20,000</p><button onclick="order('Luxury Bag - ₦20,000')">Order Now</button></div>
+<div id="loginScreen">
+<div class="loginBox">
+<h1 style="color:#d4af37">GOLDEN THREAD</h1>
+<p>Login to see Premium Collection</p>
+<input type="text" id="userName" placeholder="Your Full Name">
+<input type="tel" id="userPhone" placeholder="Phone Number">
+<input type="password" id="userPass" placeholder="Password">
+<button type="button" class="gold" onclick="createAccount()">Create Account & Login</button>
+<button type="button" onclick="doLogin()">I Already Have Account - Login</button>
 </div>
-<div class="section"><h2>How To Order</h2><p>1. Tap Order Now on any product<br>2. It opens WhatsApp<br>3. Send us your size & address - We deliver!</p></div>
-<footer><h3>GOLDEN THREAD</h3><p>Abuja, Nigeria</p><p>WhatsApp: <a href="https://wa.me/2348000000000">Chat With Us</a></p><p style="margin-top:10px;font-size:12px;color:#888">© 2026 Golden Thread. All Rights Reserved.</p></footer>
-<a class="whatsapp" href="https://wa.me/2349131999154">💬 WhatsApp Us</a>
+</div>
+<div id="shopContent">
+<header><h1>GOLDEN THREAD</h1><button onclick="logout()" style="background:#d4af37;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;">Logout</button></header>
+<div style="background:#111;color:#fff;padding:30px;text-align:center"><h2 id="welcomeText" style="color:#d4af37">Welcome!</h2><p>Premium Bubu, Kaftan & Agbada</p></div>
+<div class="products">
+<div class="card"><img src="IMG_0348.jpeg"><h4>Blue Adire Bubu</h4><p>₦30,000</p><button onclick="addToCart('Blue Bubu 30000')">Add to Cart</button></div>
+<div class="card"><img src="IMG_0347.jpeg"><h4>Burgundy Bubu</h4><p>₦50,000</p><button onclick="addToCart('Burgundy Bubu 50000')">Add to Cart</button></div>
+<div class="card"><img src="IMG_0346.jpeg"><h4>Brown Agbada</h4><p>₦65,000</p><button onclick="addToCart('Brown Agbada 65000')">Add to Cart</button></div>
+<div class="card"><img src="IMG_0349.jpeg"><h4>Blue Kaftan</h4><p>₦30,000</p><button onclick="addToCart('Blue Kaftan 30000')">Add to Cart</button></div>
+</div>
+<div class="cart"><h3>Cart: <span id="cartCount">0</span> items</h3><p id="cartItems">No items yet</p><br><button class="btn" onclick="orderWhatsApp()">Order on WhatsApp</button></div>
+</div>
 <script>
-function order(product){ window.open('https://wa.me/2349131999154?text=' + encodeURIComponent('Hello GOLDEN THREAD! I want to order: ' + product), '_blank'); }
+var cart=[];
+function createAccount(){
+var n=document.getElementById('userName').value;
+var p=document.getElementById('userPhone').value;
+var pw=document.getElementById('userPass').value;
+if(!n || !p || !pw){alert('Please fill Name, Phone and Password');return;}
+try{localStorage.setItem('gt_user',n);localStorage.setItem('gt_phone',p);localStorage.setItem('gt_pass',pw);localStorage.setItem('gt_logged','yes');}catch(e){}
+showShop(n);
+}
+function doLogin(){
+var p=document.getElementById('userPhone').value;
+var pw=document.getElementById('userPass').value;
+var savedPhone='';var savedPass='';var savedName='';
+try{savedPhone=localStorage.getItem('gt_phone');savedPass=localStorage.getItem('gt_pass');savedName=localStorage.getItem('gt_user');}catch(e){}
+if(p==savedPhone && pw==savedPass && p!=''){
+try{localStorage.setItem('gt_logged','yes');}catch(e){}
+showShop(savedName);
+}else{alert('Wrong phone or password. Tap Create Account first.');}
+}
+function showShop(name){
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('shopContent').style.display='block';
+document.getElementById('welcomeText').innerText='Welcome, '+name+'!';
+}
+function logout(){try{localStorage.setItem('gt_logged','no');}catch(e){}location.reload();}
+function addToCart(item){cart.push(item);document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartItems').innerText=cart.join(' | ');alert(item+' added!');}
+function orderWhatsApp(){
+if(cart.length==0){alert('Cart empty!');return;}
+var name='Customer';try{name=localStorage.getItem('gt_user')||'Customer';}catch(e){}
+var msg="Hello Golden Thread! I am "+name+". I want: "+cart.join(', ');
+window.open("https://wa.me/2349131999154?text="+encodeURIComponent(msg),"_blank");
+}
+try{if(localStorage.getItem('gt_logged')=='yes'){showShop(localStorage.getItem('gt_user')||'Customer');}}catch(e){}
 </script>
 </body>
 </html>
