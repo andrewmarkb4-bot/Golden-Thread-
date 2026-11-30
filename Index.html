@@ -6,47 +6,50 @@
 <title>GOLDEN THREAD - Premium Fashion</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fffaf0}
-header{background:#111;color:#fff;padding:22px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+body{background:#000}
+header{background:#000;color:#fff;padding:22px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:2px solid #d4af37}
 header h1{color:#d4af37;font-size:28px;letter-spacing:1px}
-.hero{background:#111;color:#fff;padding:50px 20px;text-align:center}
+header button{background:#d4af37;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:16px}
+.hero{background:#000;color:#fff;padding:50px 20px;text-align:center;border-bottom:1px solid #333}
 .hero h2{color:#d4af37;font-size:36px;margin-bottom:10px}
-.hero p{font-size:19px;color:#eee}
+.hero p{font-size:19px;color:#ddd}
 .products{display:grid;grid-template-columns:1fr;gap:28px;padding:22px}
-.card{background:#fff;border:1px solid #eee;border-radius:20px;text-align:center;padding-bottom:22px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden}
-.card img{width:100%;height:480px;object-fit:cover;background:#eee}
-.card h4{font-size:26px;margin:15px 0 5px}
+.card{background:#111;border:1px solid #d4af37;border-radius:20px;text-align:center;padding-bottom:22px;overflow:hidden}
+.card img{width:100%;height:480px;object-fit:cover;background:#222}
+.card h4{font-size:26px;margin:15px 0 5px;color:#fff}
 .card p{color:#d4af37;font-weight:bold;font-size:24px}
-.card button{background:#111;color:#fff;border:none;padding:15px 35px;border-radius:30px;margin-top:12px;font-size:18px;font-weight:bold}
-.cart{background:#111;color:#fff;padding:30px 20px;border-radius:20px;margin:22px;text-align:center}
+.card button{background:#d4af37;color:#000;border:none;padding:15px 35px;border-radius:30px;margin-top:12px;font-size:18px;font-weight:bold}
+.cart{background:#111;color:#d4af37;padding:30px 20px;border-radius:20px;margin:22px;text-align:center;border:1px solid #d4af37}
 .cart h3{font-size:24px}
-.cart p{font-size:17px;margin-top:10px}
-.btn{background:#d4af37;padding:16px 35px;border:none;border-radius:30px;font-weight:bold;font-size:19px;margin-top:15px}
-#loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#111;display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
-.loginBox{background:#fff;width:100%;max-width:420px;padding:35px 28px;border-radius:20px;text-align:center}
+.cart p{font-size:17px;margin-top:10px;color:#fff}
+.btn{background:#d4af37;color:#000;padding:16px 35px;border:none;border-radius:30px;font-weight:bold;font-size:19px;margin-top:15px}
+.place{background:#111;border:1px solid #d4af37;border-radius:20px;margin:0 22px 22px;padding:28px;text-align:center}
+.place h3{color:#d4af37;font-size:26px;margin-bottom:10px}
+.place p{font-size:18px;line-height:1.6;color:#eee}
+#loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.loginBox{background:#111;width:100%;max-width:420px;padding:35px 28px;border-radius:20px;text-align:center;border:2px solid #d4af37}
 .loginBox h1{font-size:32px;color:#d4af37}
-.loginBox p{font-size:17px;margin:10px 0 15px;color:#555}
-.loginBox input{width:100%;padding:16px;margin:9px 0;border:1.5px solid #ddd;border-radius:12px;font-size:17px}
-.loginBox button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;margin-top:12px;background:#111;color:#fff;font-size:17px}
-.loginBox .gold{background:#d4af37;color:#111}
+.loginBox p{font-size:17px;margin:10px 0 15px;color:#ccc}
+.loginBox input{width:100%;padding:16px;margin:9px 0;border:1.5px solid #333;border-radius:12px;font-size:17px;background:#000;color:#fff}
+.loginBox button{width:100%;padding:16px;border:none;border-radius:12px;font-weight:bold;margin-top:12px;background:#fff;color:#000;font-size:17px}
+.loginBox .gold{background:#d4af37;color:#000}
 #shopContent{display:none}
 </style>
 </head>
 <body>
 <div id="loginScreen">
 <div class="loginBox">
-<h1>GOLDEN THREAD</h1>
+<h1>✨ GOLDEN THREAD ✨</h1>
 <p>Login to see Premium Collection</p>
 <input type="text" id="userName" placeholder="Your Full Name">
 <input type="tel" id="userPhone" placeholder="Phone Number">
 <input type="password" id="userPass" placeholder="Password">
 <button type="button" class="gold" onclick="createAccount()">Create Account & Login</button>
 <button type="button" onclick="doLogin()">I Already Have Account - Login</button>
-<p style="font-size:13px;color:#999">Your account is saved on this phone only.</p>
 </div>
 </div>
 <div id="shopContent">
-<header><h1>GOLDEN THREAD</h1><button onclick="logout()" style="background:#d4af37;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:16px;">Logout</button></header>
+<header><h1>GOLDEN THREAD</h1><button onclick="logout()">Logout</button></header>
 <div class="hero"><h2 id="welcomeText">Welcome!</h2><p>Premium Bubu, Kaftan & Agbada - Made For Royalty</p></div>
 <div class="products">
 <div class="card"><img src="IMG_0348.jpeg"><h4>Blue Adire Bubu</h4><p>₦30,000</p><button onclick="addToCart('Blue Bubu 30000')">Add to Cart</button></div>
@@ -54,6 +57,7 @@ header h1{color:#d4af37;font-size:28px;letter-spacing:1px}
 <div class="card"><img src="IMG_0346.jpeg"><h4>Brown Agbada</h4><p>₦65,000</p><button onclick="addToCart('Brown Agbada 65000')">Add to Cart</button></div>
 <div class="card"><img src="IMG_0349.jpeg"><h4>Blue Kaftan</h4><p>₦30,000</p><button onclick="addToCart('Blue Kaftan 30000')">Add to Cart</button></div>
 </div>
+<div class="place"><h3>📍 Our Place</h3><p><b>GOLDEN THREAD</b><br>Abuja, Nigeria<br>We deliver nationwide!<br>WhatsApp: 0913 199 9154</p><br><button onclick="orderWhatsApp()" style="background:#d4af37;color:#000;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:17px;">Chat Us On WhatsApp</button></div>
 <div class="cart"><h3>Cart: <span id="cartCount">0</span> items</h3><p id="cartItems">No items yet</p><br><button class="btn" onclick="orderWhatsApp()">Order on WhatsApp</button></div>
 </div>
 <script>
